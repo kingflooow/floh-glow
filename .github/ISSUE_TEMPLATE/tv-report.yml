@@ -1,0 +1,35 @@
+name: My TV
+description: Tell us whether FLOH Glow runs on your TV
+title: "TV report: "
+labels: ["tv report"]
+body:
+  - type: input
+    id: model
+    attributes: { label: TV model, placeholder: "GQ65QN90DATXZG, see Settings > Support > About This TV" }
+    validations: { required: true }
+  - type: input
+    id: tizen
+    attributes: { label: Tizen version, placeholder: "9.0" }
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works?
+      options:
+        - label: The app opens and finds the service
+        - label: The lamps follow live TV or HDMI
+        - label: The lamps follow a video in an app
+        - label: The lamps follow Netflix, Disney+ or Prime Video
+        - label: The lamps follow HDR films with the right colours
+        - label: The lamps start by themselves after switching on the TV
+  - type: dropdown
+    id: certificate
+    attributes: { label: Certificate, options: [Public, Partner, I do not know] }
+  - type: textarea
+    id: log
+    attributes:
+      label: "Text from http://<your TV>:8770/log"
+      description: "If you like, also /test/picture and /test/meter while a film is running. The log contains the name of your entertainment area, but no keys."
+      render: text
+  - type: textarea
+    id: notes
+    attributes: { label: "Anything else?" }
